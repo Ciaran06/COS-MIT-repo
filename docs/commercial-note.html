@@ -1,0 +1,213 @@
+<title>Callout Build Note</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --ground:#EFF3F4; --surface:#FFFFFF; --surface-2:#E3EAEC;
+    --line:#CFD9DC; --line-soft:#E2E9EB;
+    --ink:#101A1E; --ink-2:#485860; --ink-3:#7B8B92;
+    --accent:#C96A00; --accent-soft:#FBEEDC; --accent-line:#EFC38C;
+    --ok:#0B7355; --ok-soft:#DDF0E9; --bad:#AF2418; --bad-soft:#FAE3E0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#0D1417; --surface:#151E22; --surface-2:#1D272C;
+      --line:#2C383E; --line-soft:#232E33;
+      --ink:#E7EDEF; --ink-2:#A2B1B7; --ink-3:#6E7F86;
+      --accent:#FFA333; --accent-soft:#2A2118; --accent-line:#4E3A1E;
+      --ok:#43C39A; --ok-soft:#14261F; --bad:#FF7E6E; --bad-soft:#2A1815;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0D1417; --surface:#151E22; --surface-2:#1D272C;
+    --line:#2C383E; --line-soft:#232E33;
+    --ink:#E7EDEF; --ink-2:#A2B1B7; --ink-3:#6E7F86;
+    --accent:#FFA333; --accent-soft:#2A2118; --accent-line:#4E3A1E;
+    --ok:#43C39A; --ok-soft:#14261F; --bad:#FF7E6E; --bad-soft:#2A1815;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground); color:var(--ink); font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:15.5px; line-height:1.62}
+  .wrap{max-width:760px; margin:0 auto; padding:36px 20px 90px}
+  h1,h2,h3{font-family:"Archivo","Arial Narrow",sans-serif; margin:0; text-wrap:balance; letter-spacing:-.015em}
+  h1{font-size:34px; font-weight:800; line-height:1.1}
+  h2{font-size:20px; font-weight:700; margin-top:44px}
+  h3{font-size:15px; font-weight:700; margin-top:26px}
+  p{margin:12px 0}
+  .eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--accent)}
+  .lede{font-size:17.5px; color:var(--ink-2); margin-top:14px}
+  .meta{margin-top:18px; padding-top:14px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-3); display:flex; gap:18px; flex-wrap:wrap}
+  .rule{height:1px; background:var(--line); margin:34px 0 0}
+  ul{margin:12px 0; padding-left:19px}
+  li{margin:6px 0}
+  strong{font-weight:600}
+  .mono{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums}
+
+  .callout{margin:22px 0; padding:16px 18px; background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:0 8px 8px 0}
+  .callout p:first-child{margin-top:0} .callout p:last-child{margin-bottom:0}
+  .callout .k{font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--accent); display:block; margin-bottom:5px}
+
+  .phases{margin:20px 0; display:flex; flex-direction:column; gap:0}
+  .ph{display:grid; grid-template-columns:74px 1fr; gap:18px; padding:16px 0; border-top:1px solid var(--line)}
+  .ph:last-child{border-bottom:1px solid var(--line)}
+  .ph .when{font-family:"Archivo",sans-serif; font-weight:700; font-size:13px; color:var(--accent); padding-top:2px; letter-spacing:.02em}
+  .ph h3{margin:0 0 4px; font-size:16px}
+  .ph p{margin:4px 0 0; font-size:14.5px; color:var(--ink-2)}
+  .ph .cost{margin-top:7px; font-size:12.5px; color:var(--ink-3); font-family:"IBM Plex Mono",monospace}
+
+  .scroll{overflow-x:auto; margin:18px 0; border:1px solid var(--line); border-radius:9px; background:var(--surface)}
+  table{border-collapse:collapse; width:100%; font-size:14px}
+  th{text-align:left; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); font-weight:600; padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap}
+  td{padding:10px 14px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.r,th.r{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  tfoot td{font-weight:600; background:var(--surface-2); border-top:1px solid var(--line)}
+
+  .verdict{margin:26px 0; padding:18px 20px; border-radius:10px; background:var(--surface); border:1px solid var(--line)}
+  .verdict h3{margin:0 0 6px; font-size:15px}
+  .verdict.yes{background:var(--ok-soft); border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+  .verdict.no{background:var(--bad-soft); border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+  .verdict p{margin:0; font-size:14.5px; color:var(--ink-2)}
+
+  .risks{margin:18px 0; display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:9px; overflow:hidden}
+  .risk{background:var(--surface); padding:14px 16px}
+  .risk b{display:block; font-size:14px; margin-bottom:3px}
+  .risk span{font-size:13.5px; color:var(--ink-2)}
+
+  .asks{counter-reset:a; margin:18px 0; padding:0; list-style:none}
+  .asks li{counter-increment:a; position:relative; padding-left:34px; margin:12px 0}
+  .asks li::before{content:counter(a); position:absolute; left:0; top:1px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-family:"Archivo",sans-serif; font-weight:700; font-size:12px; display:grid; place-items:center}
+  footer{margin-top:52px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink-3)}
+  footer a{color:var(--ink-2)}
+</style>
+
+<div class="wrap">
+  <span class="eyebrow">X3T · Product note</span>
+  <h1>Callout: voice stocktaking as the front end to Stock Sightline</h1>
+  <p class="lede">A working prototype exists. This note sets out what it is, how it gets to something sellable, what it should cost a customer, and whether the business is worth having.</p>
+  <div class="meta"><span>Ciarán Ó Sé</span><span>5 September 2026</span><span>For David and Donal</span></div>
+
+  <h2>The problem, stated plainly</h2>
+  <p>Stocktaking is a two-handed job done in bad places — the floor of a van on a wet verge, a cellar, a yard container. The counter has a clipboard or a phone in one hand, which means either the count is slow or it is written down and keyed in later. The re-keying is where the errors and the delay come from. Every contractor return NBI receives has been through that gap, which is why a monthly stock position is really a three-week-old estimate.</p>
+  <p>Voice removes the second pass. The counter talks; the software writes the line, converts the pack size, reads the total back, and the number is in the system before they close the van door.</p>
+
+  <div class="callout">
+    <span class="k">What the prototype does today</span>
+    <p>Say <em>"ten cases of Coke"</em> and it records ten cases, converts at the pack size on the item, answers <em>"Coke, ten cases, confirmed — that is 240 bottles. Store total, 240 bottles"</em>, and adds it to the shelf, the room and the site. Say <em>"drum A B C D one, eight hundred metres"</em> and it keeps the drum ID against the length so part drums stay identifiable. It works with no signal, and the manager view rolls every count up contractor → van → item.</p>
+    <p>It takes an item master straight from whatever system holds it — SAP or material numbers, invoice codes, part numbers — as CSV or Excel. It finds the header row wherever it sits in the file, guesses which column is the code, the descriptions, the unit, the pack size and the quantity, and shows you the guesses to correct. Different contractor, different columns, different order: same import. Every line is recorded as it is spoken, on by default with a switch to turn it off, and plays back against the line. Load a file with last month's closing stock and the app reconciles the spoken count against it item by item.</p>
+  </div>
+
+  <h2>Why the voice engine choice matters</h2>
+  <p>There are two separate things people mean by "voice", and they are bought from different places.</p>
+  <ul>
+    <li><strong>Recognition</strong> — turning speech into text. This is the hard part and the part that decides whether the product works in a yard in Leitrim.</li>
+    <li><strong>Readback</strong> — the voice that confirms the line. This is where ElevenLabs is excellent, and it is the easier half.</li>
+  </ul>
+  <p>The prototype uses the recognition and speech built into the phone. That is a deliberate choice, not a shortcut: it runs with no data connection, it costs nothing per minute, and it keeps working when the van is out of coverage — which is most of the estate we care about. A cloud engine sounds better and recognises better, but it needs a connection at the exact moment the counter does not have one.</p>
+  <p><strong>Recommendation:</strong> on-device recognition and readback as the floor that always works, with an optional cloud tier (Deepgram or similar, with our part codes loaded as boosted vocabulary) that switches on when there is signal and re-scores the day's audio for accuracy. ElevenLabs earns its place on the readback voice for the demo and for customer-facing polish, not as the engine. Accent is handled less by the vendor and more by the vocabulary: once the item master is loaded, the recogniser is choosing between forty known part names, not the whole English language, and that is what makes Irish and regional UK accents land.</p>
+
+  <h2>Getting from prototype to something we can invoice</h2>
+  <div class="phases">
+    <div class="ph"><div class="when">Done</div><div>
+      <h3>Prototype</h3>
+      <p>Voice capture, pack-size maths, drum IDs, offline storage, manager rollup, CSV out. Two catalogues from one engine — fibre and pub — which proves the "any inventory" claim rather than asserting it.</p>
+      <p class="cost">Cost to date: a day</p>
+    </div></div>
+    <div class="ph"><div class="when">Wks 1–6</div><div>
+      <h3>Field pilot</h3>
+      <p>One contractor, ten vans, four weeks of real counts, run against their existing paper return so we can measure both. Real item master loaded from the NBI data. Adds: proper accounts, per-contractor separation, a supervisor review screen, and audio kept against each line so a disputed number can be listened to.</p>
+      <p class="cost">€30–45k contracted · near-nil if X3T resource · needs one contractor to say yes</p>
+    </div></div>
+    <div class="ph"><div class="when">Wks 7–18</div><div>
+      <h3>Product</h3>
+      <p>Multi-tenant, contractor and operator portals, catalogue administration, boosted vocabulary per customer, and — the point of the whole thing — the feed into Stock Sightline so counts land as live stock-on-hand rather than a monthly upload.</p>
+      <p class="cost">€90–130k · two developers, twelve weeks</p>
+    </div></div>
+    <div class="ph"><div class="when">Wks 19+</div><div>
+      <h3>Second customer</h3>
+      <p>A UK altnet or an equipment contractor. The pub version goes out through Total Stock Control in parallel as a second vertical and a shop window, not as the revenue case.</p>
+      <p class="cost">Sales-led · ~€150k total to a sellable v1</p>
+    </div></div>
+  </div>
+
+  <h2>Why a contractor buys it — the arithmetic that matters</h2>
+  <p>The strongest case is not the operator's. It is the contractor's, because the contractor carries both halves of the cost: the hours spent counting, and the stock that quietly disappears because nobody knows what is in which van. Take a contractor running 150 vans on the NBI build.</p>
+
+  <div class="scroll"><table>
+    <thead><tr><th>What it costs them today</th><th>Working</th><th class="r">Per year</th></tr></thead>
+    <tbody>
+      <tr><td>Counting and re-keying</td><td>~45 min per van per month, counted then written up then typed in, at a loaded field rate of €35–45/hr</td><td class="r">€47–60k</td></tr>
+      <tr><td>Supervisor and stores time</td><td>Chasing returns, correcting them, building the monthly submission</td><td class="r">€15–25k</td></tr>
+      <tr><td>Stock that goes missing</td><td>€1.2m+ of rolling van stock at a 2–4% annual loss rate, which is normal for uncontrolled field inventory</td><td class="r">€24–48k</td></tr>
+      <tr><td>Expedited orders</td><td>Ordering on a three-week-old picture, so shortages are found late and paid for in premium delivery</td><td class="r">Not sized</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="2">Cost of the paper process to one large contractor</td><td class="r">€85–135k</td></tr></tfoot>
+  </table></div>
+
+  <p>Halving the counting time and taking the loss rate down by a point is €45–70k a year to that contractor. That is the number to price against, and it is why the honest answer to "would KN or TLI actually pay for this?" is yes — not as a favour to the operator, but because the paper process is costing them a supervisor's salary a year.</p>
+
+  <h2>What it should sell for</h2>
+  <p>Two lines on the invoice: a per-van charge for the people counting, and a platform charge for the people reading the numbers. That structure matters — it lets a contractor buy it for their own vans without waiting for the operator, and it lets the operator buy the estate view without touching the contractors' commercials. Price the vans in bands so a large fleet is not punished for its size.</p>
+
+  <div class="scroll"><table>
+    <thead><tr><th>Line</th><th>Basis</th><th class="r">Price</th><th>What it has to beat</th></tr></thead>
+    <tbody>
+      <tr><td>Counting, small fleet</td><td>1–25 vans, per van per month</td><td class="r">€35</td><td>An hour of field time a month</td></tr>
+      <tr><td>Counting, mid fleet</td><td>26–100 vans</td><td class="r">€28</td><td></td></tr>
+      <tr><td>Counting, large fleet</td><td>101–300 vans</td><td class="r">€20</td><td></td></tr>
+      <tr><td>Counting, estate</td><td>300+ vans</td><td class="r">€15</td><td></td></tr>
+      <tr><td>Contractor platform</td><td>Their own rollup and reconciliation, annual</td><td class="r">€10–15k</td><td>Bundled free above 100 vans if it wins the deal</td></tr>
+      <tr><td>Operator platform</td><td>Estate view across all contractors, annual</td><td class="r">€30–45k</td><td>Part of one supply-chain analyst's salary</td></tr>
+      <tr><td>Pub / single site</td><td>Per site, monthly</td><td class="r">€45–60</td><td>A stocktaker's visit at roughly €100–150 a time</td></tr>
+      <tr><td>Implementation</td><td>One-off, per customer</td><td class="r">€8–15k</td><td>Item master load, vocabulary build, training</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Value per customer</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Customer</th><th>Shape</th><th class="r">Annual</th></tr></thead>
+    <tbody>
+      <tr><td>Large NBI contractor<br><span style="color:var(--ink-3);font-size:13px">KN Circet, TLI, Actavo in their own right</span></td><td>150 vans at €20, plus their own platform — sold to them directly, not through the operator</td><td class="r">€46–51k</td></tr>
+      <tr><td>NBI ecosystem</td><td>Operator platform, plus six build and two connections contractors at roughly 400–600 vans between them</td><td class="r">€175–250k</td></tr>
+      <tr><td>UK altnet</td><td>~100 vans plus one platform</td><td class="r">€60–75k</td></tr>
+      <tr><td>Pub estate via TSC</td><td>Per site, sold in bundles by the stocktaking firm</td><td class="r">€550–720 per site</td></tr>
+    </tbody>
+    <tfoot><tr><td colspan="2">Fifteen field customers plus a thousand pub sites</td><td class="r">≈ €1.5–2m ARR</td></tr></tfoot>
+  </table></div>
+
+  <h3>Is the market real?</h3>
+  <p>The UK altnet sector passed 19.7m premises and put over £2bn of capex into the ground in 2025, and it is consolidating — which means acquirers who need to know what stock they just bought and where it sits. That is the buyer. Voice-directed counting itself is proven; it has been standard in large warehouses for twenty years. What nobody has done is take it out of the warehouse and put it in the van, which is exactly the estate we are looking at. On the pub side the volume is there, but it is a low-value, high-churn market being fought over by incumbents; it is worth having as a channel through Total Stock Control and as proof that the engine is generic, and not worth building the business plan around.</p>
+
+  <div class="verdict yes">
+    <h3>So — is there a business?</h3>
+    <p>Yes, and the contractors are a better first customer than the operator. They feel the pain directly, they can buy without a procurement process, and at €46–51k a year against €85–135k of cost they have an easy case to make internally. Fifteen field customers is €1.5–2m of ARR on a €150k build. That is a real business.</p>
+  </div>
+
+  <div class="verdict">
+    <h3>Where I would still be careful</h3>
+    <p>It is a mid-value, services-heavy software business, not a venture-scale one. Every customer needs their item master loaded and their vocabulary tuned, which is people time, and the technology itself is not defensible — speech recognition is a commodity. What makes it defensible is being inside the operator's ordering process rather than beside it, which is the argument for building it as part of Stock Sightline rather than as a standalone app. Price it, resource it and pitch it accordingly, and do not let anyone describe it as a platform play.</p>
+  </div>
+
+  <div class="verdict no">
+    <h3>The timing problem</h3>
+    <p>The NBI build finishes at the end of 2026. A five-month product cycle lands with almost no build phase left, so the anchor customer's most valuable use case will be largely gone by the time we can invoice for it. Either we pilot inside weeks and take the build-phase proof while it exists, or we pitch it from the start at connections, maintenance and the UK altnets — where the counting never stops — and treat NBI as the reference site rather than the revenue.</p>
+  </div>
+
+  <h2>What could go wrong</h2>
+  <div class="risks">
+    <div class="risk"><b>Recognition in the real world</b><span>A diesel engine running, a Donegal accent, a part code with four letters in it. Mitigated by the loaded vocabulary and by the readback — the counter hears the mistake immediately rather than finding it a month later — but it has to be proven in a yard, not a demo.</span></div>
+    <div class="risk"><b>Contractors do not want to be counted</b><span>A faster, more accurate count is not obviously in the interest of a contractor holding stock they would rather not discuss. The commercial answer is to sell it to them as their own tool first, with the operator view as something they opt into.</span></div>
+    <div class="risk"><b>The number becomes contractual</b><span>The moment a spoken count drives a payment or a stock-at-risk claim, it will be disputed. Keeping the audio against every line is not a nice-to-have; it is the reason the product survives its first argument.</span></div>
+    <div class="risk"><b>Enthusiasm is not a purchase order</b><span>Every contractor stores manager will say this is a great idea. The gap between that and a signature is a budget line that does not exist yet and a procurement process built for buying cable. Price it small enough to go on a card for the pilot fleet, and let the saving make the case for the estate.</span></div>
+  </div>
+
+  <h2>What I need decided</h2>
+  <ol class="asks">
+    <li>Agreement that this sits inside Stock Sightline as a module under X3T, per David's direction that NBI software goes through X3T — not as a separate product.</li>
+    <li>One contractor named, and an introduction, so the six-week pilot can start this month rather than after the build ends.</li>
+    <li>A view from Donal on whether X3T builds it or we contract it. My assumption is contracted for the pilot, brought in-house at product stage.</li>
+    <li>Nothing goes to Total Stock Control yet. I want to run my own trial first — load a real item master, read out last month's stocktake, and see whether the app lands on the same number.</li>
+  </ol>
+
+  <footer>
+    Figures for altnet coverage and capex from INCA's <a href="https://inca.coop/state-of-the-altnets-2026/">State of the Altnets 2026</a>; National Broadband Plan progress from the <a href="https://www.gov.ie/en/department-of-culture-communications-and-sport/press-releases/national-broadband-plan-passes-500000-premises-as-rural-fibre-rollout-enters-final-phase/">Department's May 2026 release</a>; software price points benchmarked against published mid-market inventory software pricing. Customer values are estimates built from van counts and the price card above, not quoted deals.
+  </footer>
+</div>
